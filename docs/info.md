@@ -1,51 +1,30 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-This circuit converts a Binary-Coded Decimal (BCD) input into the signals needed to display a decimal digit on a seven-segment display.
-
-BCD uses four bits with weights of 8, 4, 2, and 1. Input combinations from 0000 to 1001 represent decimal digits 0 through 9. The decoder activates the segments required to form each digit.
-
-The inputs are labeled A0 through A7, and the outputs are labeled SUM0 through SUM7. Refer to the RTL source code for the assignment of the four BCD input bits, the mapping of outputs to segments a through g, and whether the outputs are active-high or active-low.
-
-Any decimal-point output or unused signals must follow the assignments defined in the RTL.
-
-Input combinations from 1010 to 1111 are invalid BCD codes. Their output patterns depend on the implemented logic; do not assume that they turn off the display unless the RTL explicitly defines this behavior.
+This combinational circuit decodes a four-bit BCD digit on `ui_in[3:0]`. Bit 0 has weight 1 and bit 3 has weight 8. Outputs `uo_out[0]` through `uo_out[6]` drive segments A through G, respectively. The outputs are active high. For input codes 10 through 15, all segments are off. `uo_out[7]` is held low; the decimal point is unused. The upper four dedicated inputs, the bidirectional pins, the clock and reset are unused.
 
 ## How to test
 
-Check the RTL for the BCD input assignment, bit order, segment mapping, and output polarity.
+In Wokwi, start the simulation and use DIP switches 1 through 4 for input weights 1, 2, 4 and 8. Apply the codes below. Hex values represent the complete byte `uo_out[7:0]`.
 
-Connect four switches to the assigned BCD inputs. Ensure that each input has a defined logic level compatible with the board.
-
-Connect a compatible seven-segment display to the assigned outputs through individual current-limiting resistors.
-
-Apply each valid BCD combination, written from the most significant bit to the least significant bit:
-- 0000 → 0
-- 0001 → 1
-- 0010 → 2
-- Continue through 1001 → 9.
-
-Verify that each displayed digit has the correct segments illuminated. For example, digit 1 uses segments b and c, while digit 8 uses all seven segments.
-
-Apply inputs from 1010 to 1111 and verify that the outputs match the behavior defined in the RTL.
+| BCD (MSB first) | Expected output |
+| --- | --- |
+| `0000` | `0x3F` |
+| `0001` | `0x06` |
+| `0010` | `0x5B` |
+| `0011` | `0x4F` |
+| `0100` | `0x66` |
+| `0101` | `0x6D` |
+| `0110` | `0x7D` |
+| `0111` | `0x07` |
+| `1000` | `0x7F` |
+| `1001` | `0x6F` |
+| `1010` | `0x00` |
+| `1011` | `0x00` |
+| `1100` | `0x00` |
+| `1101` | `0x00` |
+| `1110` | `0x00` |
+| `1111` | `0x00` |
 
 ## External hardware
 
-The following components are required:
-- A seven-segment display, either common-cathode or common-anode, compatible with the output polarity.
-- One current-limiting resistor per connected segment, including the decimal point if used. Select resistor values according to the supply voltage, LED forward voltage, and permitted output current.
-- Four switches or digital input signals to provide the BCD code.
-- Connecting wires and a shared ground reference.
-Connect each assigned segment output to its corresponding display segment through a separate resistor. Connect the display’s common terminal to ground for a common-cathode display or to the compatible supply voltage for a common-anode display.
-
-Use an external driver stage if the display requires more current than the outputs can provide.
-
-The bidirectional pins are unused and should remain unconnected.
+Use a common-cathode seven-segment display and a current-limiting resistor on each connected segment. Use a buffer if the display current exceeds the board's GPIO rating. Provide four switches or other compatible digital sources with defined high and low levels and a shared ground.
