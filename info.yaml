@@ -16,24 +16,24 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "A0"
-  ui[1]: "A1"
-  ui[2]: "A2"
-  ui[3]: "A3"
-  ui[4]: "A4"
-  ui[5]: "A5"
-  ui[6]: "A6"
-  ui[7]: "A7"
+  ui[0]: "a0"
+  ui[1]: "a1"
+  ui[2]: "a2"
+  ui[3]: "a3"
+  ui[4]: "a4"
+  ui[5]: "a5"
+  ui[6]: "a6"
+  ui[7]: "a7"
 
   # Outputs
-  uo[0]: "SUM0"
-  uo[1]: "SUM1"
-  uo[2]: "SUM2"
-  uo[3]: "SUM3"
-  uo[4]: "SUM4"
-  uo[5]: "SUM5"
-  uo[6]: "SUM6"
-  uo[7]: "SUM7"
+  uo[0]: "sumo0"
+  uo[1]: "sumo1"
+  uo[2]: "sumo2"
+  uo[3]: "sumo3"
+  uo[4]: "sumo4"
+  uo[5]: "sumo5"
+  uo[6]: "sumo6"
+  uo[7]: "sumo7"
 
   # Bidirectional pins
   uio[0]: ""
